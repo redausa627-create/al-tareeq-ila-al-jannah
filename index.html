@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الطريق إلى الجنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark: #8a6820;
+    --emerald: #1a5c3a;
+    --emerald-light: #2a7a50;
+    --emerald-dark: #0d3b24;
+    --cream: #fdf8ee;
+    --cream-dark: #f0e6c8;
+    --ink: #1a1008;
+    --text: #2c1f0e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Amiri', serif;
+    background: var(--emerald-dark);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(26,92,58,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) infinite ease-in-out;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    50% { opacity: var(--op, 0.6); transform: scale(1.5); }
+  }
+
+  /* Header */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(to bottom, rgba(13,59,36,0.95), transparent);
+  }
+
+  .bismillah {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.4);
+    animation: fadeDown 1s ease forwards;
+  }
+
+  .site-title {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    color: var(--cream);
+    text-shadow: 0 4px 30px rgba(201,168,76,0.3), 0 0 60px rgba(201,168,76,0.1);
+    margin-bottom: 12px;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+
+  .site-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--gold-light);
+    opacity: 0.85;
+    animation: fadeDown 1s ease 0.4s both;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 30px auto;
+    max-width: 500px;
+    animation: fadeIn 1s ease 0.6s both;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .divider-ornament {
+    color: var(--gold);
+    font-size: 1.5rem;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,59,36,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0 20px;
+    overflow-x: auto;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--cream-dark);
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    padding: 16px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--gold-light);
+  }
+
+  .nav-btn.active::after {
+    transform: scaleX(1);
+  }
+
+  .nav-icon { font-size: 1.2rem; }
+
+  /* Main content */
+  main {
+    position: relative;
+    z-index: 5;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .section { display: none; animation: sectionIn 0.5s ease forwards; }
+  .section.active { display: block; }
+
+  @keyframes sectionIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06), transparent 70%);
+    pointer-events: none;
+  }
+
+  .card:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.2), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 30px;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+
+  .quran-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    line-height: 2.2;
+    color: var(--cream);
+    text-align: justify;
+    margin-bottom: 20px;
+    direction: rtl;
+  }
+
+  .hadith-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    line-height: 2.0;
+    color: var(--cream);
+    text-align: justify;
+    margin-bottom: 16px;
+    direction: rtl;
+  }
+
+  .source-label {
+    font-size: 0.9rem;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .source-label span { opacity: 0.75; }
+
+  /* Quran page image style */
+  .quran-page-container {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 40px 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(201,168,76,0.3);
+    position: relative;
+  }
+
+  .quran-page-container::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid var(--gold-dark);
+    border-radius: 6px;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .quran-page-header {
+    text-align: center;
+    color: var(--gold-dark);
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .surah-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .ayah {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+    line-height: 2.2;
+    color: var(--ink);
+    text-align: justify;
+    direction: rtl;
+  }
+
+  .ayah-number {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    background: var(--gold-dark);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-family: 'Amiri', serif;
+    margin: 0 4px;
+    vertical-align: middle;
+  }
+
+  .basmala {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    color: var(--gold-dark);
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /* Azkar section */
+  .azkar-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 16px;
+    padding: 30px 36px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+  }
+
+  .azkar-card:hover {
+    border-color: rgba(201,168,76,0.6);
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+  }
+
+  .azkar-category {
+    font-size: 0.95rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .azkar-category::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(201,168,76,0.4));
+  }
+
+  .azkar-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 2.1;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 12px;
+    direction: rtl;
+  }
+
+  .azkar-repeat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+  }
+
+  .counter-btn {
+    background: linear-gradient(135deg, var(--emerald-light), var(--emerald));
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--cream);
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .counter-btn:hover {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--ink);
+    transform: scale(1.02);
+  }
+
+  .count-display {
+    display: inline-block;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 1.1rem;
+    min-width: 36px;
+    text-align: center;
+  }
+
+  /* Section title */
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-title h2 {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .section-title p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  footer .footer-verse {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .card, .azkar-card { padding: 24px 20px; }
+    .quran-page-container { padding: 28px 16px; }
+    .nav-btn { padding: 14px 14px; font-size: 0.95rem; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--emerald-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <h1 class="site-title">الطريق إلى الجنة</h1>
+  <p class="site-subtitle">قرآن كريم • أحاديث نبوية شريفة • أذكار يومية</p>
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-ornament">❧</span>
+    <div class="divider-line"></div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('quran', this)">
+      <span class="nav-icon">📖</span> القرآن الكريم
+    </button>
+    <button class="nav-btn" onclick="showSection('hadith', this)">
+      <span class="nav-icon">🌙</span> الأحاديث النبوية
+    </button>
+    <button class="nav-btn" onclick="showSection('azkar', this)">
+      <span class="nav-icon">✨</span> الأذكار اليومية
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== القرآن الكريم ===== -->
+  <section id="quran" class="section active">
+    <div class="section-title">
+      <h2>📖 من القرآن الكريم</h2>
+      <p>من مصحف المدينة المنورة</p>
+    </div>
+
+    <!-- سورة الفاتحة -->
+    <div class="quran-page-container">
+      <div class="quran-page-header">
+        <span>مكية</span>
+        <div class="surah-name">سورة الفاتحة</div>
+        <span>٧ آيات</span>
+      </div>
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="ayah">
+        ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ <span class="ayah-number">١</span>
+        ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="ayah-number">٢</span>
+        مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="ayah-number">٣</span>
+        إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ <span class="ayah-number">٤</span>
+        ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="ayah-number">٥</span>
+        صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ <span class="ayah-number">٦</span>
+      </div>
+    </div>
+
+    <!-- آية الكرسي -->
+    <div class="quran-page-container">
+      <div class="quran-page-header">
+        <span>مدنية</span>
+        <div class="surah-name">سورة البقرة — آية الكرسي</div>
+        <span>الآية ٢٥٥</span>
+      </div>
+      <div class="ayah">
+        ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ <span class="ayah-number">٢٥٥</span>
+      </div>
+    </div>
+
+    <!-- سورة الإخلاص -->
+    <div class="quran-page-container">
+      <div class="quran-page-header">
+        <span>مكية</span>
+        <div class="surah-name">سورة الإخلاص</div>
+        <span>٤ آيات</span>
+      </div>
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="ayah">
+        قُلْ هُوَ ٱللَّهُ أَحَدٌ <span class="ayah-number">١</span>
+        ٱللَّهُ ٱلصَّمَدُ <span class="ayah-number">٢</span>
+        لَمْ يَلِدْ وَلَمْ يُولَدْ <span class="ayah-number">٣</span>
+        وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ <span class="ayah-number">٤</span>
+      </div>
+    </div>
+
+    <!-- سورة الملك - أول الآيات -->
+    <div class="quran-page-container">
+      <div class="quran-page-header">
+        <span>مكية</span>
+        <div class="surah-name">سورة الملك — أول السورة</div>
+        <span>الآيات ١–٥</span>
+      </div>
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="ayah">
+        تَبَارَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ <span class="ayah-number">١</span>
+        ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ <span class="ayah-number">٢</span>
+        ٱلَّذِى خَلَقَ سَبْعَ سَمَـٰوَٰتٍ طِبَاقًا ۖ مَّا تَرَىٰ فِى خَلْقِ ٱلرَّحْمَـٰنِ مِن تَفَـٰوُتٍ ۖ فَٱرْجِعِ ٱلْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ <span class="ayah-number">٣</span>
+        ثُمَّ ٱرْجِعِ ٱلْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ ٱلْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ <span class="ayah-number">٤</span>
+        وَلَقَدْ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنْيَا بِمَصَـٰبِيحَ وَجَعَلْنَـٰهَا رُجُومًا لِّلشَّيَـٰطِينِ ۖ وَأَعْتَدْنَا لَهُمْ عَذَابَ ٱلسَّعِيرِ <span class="ayah-number">٥</span>
+      </div>
+    </div>
+
+    <!-- سورة الرحمن -->
+    <div class="quran-page-container">
+      <div class="quran-page-header">
+        <span>مدنية</span>
+        <div class="surah-name">سورة الرحمن — آيات مختارة</div>
+        <span>الآيات ١–١٣</span>
+      </div>
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="ayah">
+        ٱلرَّحْمَـٰنُ <span class="ayah-number">١</span>
+        عَلَّمَ ٱلْقُرْءَانَ <span class="ayah-number">٢</span>
+        خَلَقَ ٱلْإِنسَـٰنَ <span class="ayah-number">٣</span>
+        عَلَّمَهُ ٱلْبَيَانَ <span class="ayah-number">٤</span>
+        ٱلشَّمْسُ وَٱلْقَمَرُ بِحُسْبَانٍ <span class="ayah-number">٥</span>
+        وَٱلنَّجْمُ وَٱلشَّجَرُ يَسْجُدَانِ <span class="ayah-number">٦</span>
+        وَٱلسَّمَآءَ رَفَعَهَا وَوَضَعَ ٱلْمِيزَانَ <span class="ayah-number">٧</span>
+        أَلَّا تَطْغَوْا۟ فِى ٱلْمِيزَانِ <span class="ayah-number">٨</span>
+        وَأَقِيمُوا۟ ٱلْوَزْنَ بِٱلْقِسْطِ وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ <span class="ayah-number">٩</span>
+        وَٱلْأَرْضَ وَضَعَهَا لِلْأَنَامِ <span class="ayah-number">١٠</span>
+        فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ <span class="ayah-number">١٣</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الأحاديث النبوية ===== -->
+  <section id="hadith" class="section">
+    <div class="section-title">
+      <h2>🌙 الأحاديث النبوية الشريفة</h2>
+      <p>من صحيح البخاري وصحيح مسلم</p>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">🌟 فضل الأعمال</div>
+      <div class="hadith-text">
+        «إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا، فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ»
+      </div>
+      <div class="source-label">📚 <span>صحيح البخاري — كتاب بدء الوحي — حديث رقم ١</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">💎 أركان الإسلام</div>
+      <div class="hadith-text">
+        «بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لاَ إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّداً رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالحَجِّ، وَصَوْمِ رَمَضَانَ»
+      </div>
+      <div class="source-label">📚 <span>صحيح البخاري — كتاب الإيمان — حديث رقم ٨</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">❤️ حسن الخلق</div>
+      <div class="hadith-text">
+        «أَكْمَلُ الْمُؤْمِنِينَ إِيمَاناً أَحْسَنُهُمْ خُلُقاً، وَخِيَارُكُمْ خِيَارُكُمْ لِنِسَائِهِمْ»
+      </div>
+      <div class="source-label">📚 <span>سنن الترمذي — صحّحه الألباني — حديث رقم ١١٦٢</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">🤲 فضل الذكر</div>
+      <div class="hadith-text">
+        «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ»
+      </div>
+      <div class="source-label">📚 <span>صحيح البخاري — كتاب الدعوات — حديث رقم ٦٤٠٦</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">🌺 فضل الصلاة</div>
+      <div class="hadith-text">
+        «أَرَأَيْتُمْ لَوْ أَنَّ نَهَراً بِبَابِ أَحَدِكُمْ يَغْتَسِلُ مِنْهُ كُلَّ يَوْمٍ خَمْساً، مَا تَقُولُ ذَلِكَ يُبْقِي مِنْ دَرَنِهِ؟ قَالُوا: لَا يُبْقِي مِنْ دَرَنِهِ شَيْئاً. قَالَ: فَذَلِكَ مِثْلُ الصَّلَوَاتِ الْخَمْسِ، يَمْحُو اللَّهُ بِهِنَّ الْخَطَايَا»
+      </div>
+      <div class="source-label">📚 <span>صحيح البخاري وصحيح مسلم — متفق عليه</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">🌙 فضل قيام الليل</div>
+      <div class="hadith-text">
+        «يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الآخِرُ فَيَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ؟ مَنْ يَسْأَلُنِي فَأُعْطِيَهُ؟ مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ؟»
+      </div>
+      <div class="source-label">📚 <span>صحيح البخاري وصحيح مسلم — متفق عليه</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">🌿 الرحمة بالخلق</div>
+      <div class="hadith-text">
+        «الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ، ارْحَمُوا مَنْ فِي الأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ»
+      </div>
+      <div class="source-label">📚 <span>سنن أبي داود والترمذي — صحّحه الألباني</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-badge">⭐ فضل الصدق</div>
+      <div class="hadith-text">
+        «عَلَيْكُمْ بِالصِّدْقِ، فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ، وَمَا يَزَالُ الرَّجُلُ يَصْدُقُ وَيَتَحَرَّى الصِّدْقَ حَتَّى يُكْتَبَ عِنْدَ اللَّهِ صِدِّيقاً»
+      </div>
+      <div class="source-label">📚 <span>صحيح البخاري وصحيح مسلم — متفق عليه</span></div>
+    </div>
+  </section>
+
+  <!-- ===== الأذكار اليومية ===== -->
+  <section id="azkar" class="section">
+    <div class="section-title">
+      <h2>✨ الأذكار اليومية</h2>
+      <p>أذكار الصباح والمساء وأذكار النوم</p>
+    </div>
+
+    <!-- أذكار الصباح -->
+    <div class="azkar-card">
+      <div class="azkar-category">🌅 أذكار الصباح</div>
+
+      <div class="azkar-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 مرة واحدة</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="azkar-card">
+      <div class="azkar-category">🌅 أذكار الصباح</div>
+      <div class="azkar-text">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 مرة واحدة</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="azkar-card">
+      <div class="azkar-category">☀️ تسبيح الصباح</div>
+      <div class="azkar-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 مئة مرة</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- أذكار المساء -->
+    <div class="azkar-card">
+      <div class="azkar-category">🌆 أذكار المساء</div>
+      <div class="azkar-text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 مرة واحدة</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="azkar-card">
+      <div class="azkar-category">🛡️ دعاء الحفظ</div>
+      <div class="azkar-text">اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 أربع مرات</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- أذكار النوم -->
+    <div class="azkar-card">
+      <div class="azkar-category">🌙 أذكار النوم</div>
+      <div class="azkar-text">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 عند النوم</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="azkar-card">
+      <div class="azkar-category">🌙 أذكار النوم</div>
+      <div class="azkar-text">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 ثلاث مرات</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- التسبيح -->
+    <div class="azkar-card">
+      <div class="azkar-category">📿 تسبيح ختام الصلاة</div>
+      <div class="azkar-text">سُبْحَانَ اللَّهِ</div>
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <span class="azkar-repeat">🔁 ثلاثة وثلاثون مرة</span>
+          <button class="counter-btn" onclick="count(this)">عُدَّ <span class="count-display">٠</span></button>
+        </div>
+      </div>
+      <div class="azkar-text">الْحَمْدُ لِلَّهِ</div>
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <span class="azkar-repeat">🔁 ثلاثة وثلاثون مرة</span>
+          <button class="counter-btn" onclick="count(this)">عُدَّ <span class="count-display">٠</span></button>
+        </div>
+      </div>
+      <div class="azkar-text">اللَّهُ أَكْبَرُ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 ثلاثة وثلاثون مرة</span>
+        <button class="counter-btn" onclick="count(this)">عُدَّ <span class="count-display">٠</span></button>
+      </div>
+    </div>
+
+    <div class="azkar-card">
+      <div class="azkar-category">💛 سيد الاستغفار</div>
+      <div class="azkar-text">اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span class="azkar-repeat">🔁 صباحاً ومساءً</span>
+        <button class="counter-btn" onclick="count(this)">
+          <span>عُدَّ</span>
+          <span class="count-display">٠</span>
+        </button>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <div class="footer-verse">﴿ وَٱلسَّـٰبِقُونَ ٱلسَّـٰبِقُونَ ۝ أُو۟لَـٰٓئِكَ ٱلْمُقَرَّبُونَ ﴾</div>
+  الطريق إلى الجنة — نسأل الله أن يجعلنا من أهل الجنة
+</footer>
+
+<script>
+  // Stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --dur: ${2 + Math.random() * 4}s;
+      --op: ${0.2 + Math.random() * 0.6};
+      animation-delay: ${Math.random() * 5}s;
+      width: ${1 + Math.random() * 2}px;
+      height: ${1 + Math.random() * 2}px;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // Navigation
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Counter
+  const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function toArabic(n) {
+    return String(n).split('').map(d => arabicNums[parseInt(d)] || d).join('');
+  }
+
+  function count(btn) {
+    const display = btn.querySelector('.count-display');
+    const current = parseInt(display.textContent.replace(/[٠-٩]/g, d => arabicNums.indexOf(d))) || 0;
+    const next = current + 1;
+    display.textContent = toArabic(next);
+    display.style.transform = 'scale(1.3)';
+    display.style.color = '#e8c97a';
+    setTimeout(() => {
+      display.style.transform = 'scale(1)';
+      display.style.color = '';
+    }, 200);
+    display.style.transition = 'transform 0.2s, color 0.3s';
+  }
+</script>
+</body>
+</html>
